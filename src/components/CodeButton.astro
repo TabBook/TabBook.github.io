@@ -1,0 +1,42 @@
+<code-spinner class="relative z-10 -my-1 ms-1 shrink-0">
+  <button
+    type="button"
+    aria-label="旋转代码图标"
+    class="text-nav-title hover:text-foreground grid size-8 cursor-pointer place-items-center rounded-full focus-visible:outline-2"
+  >
+    <svg
+      class="size-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6.5 7-5 5 5 5M14.5 3l-5 18M17.5 7l5 5-5 5"></path>
+    </svg>
+  </button>
+</code-spinner>
+
+<script>
+  customElements.define(
+    "code-spinner",
+    class extends HTMLElement {
+      connectedCallback() {
+        const button = this.querySelector("button")!;
+        const icon = button.querySelector("svg")!;
+        button.onclick = () => {
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            icon.animate([{ opacity: 0.4 }, { opacity: 1 }], 250);
+            return;
+          }
+          icon.animate(
+            [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }],
+            { duration: 550, easing: "ease-in-out", composite: "add" }
+          );
+        };
+      }
+    }
+  );
+</script>
