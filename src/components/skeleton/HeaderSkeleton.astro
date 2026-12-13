@@ -2,7 +2,7 @@
 /**
  * 顶部导航骨架屏
  *
- * 镜像 components/Header.astro：站点标题 + RSS 图标、年度进度条细线、
+ * 镜像 components/Header.astro：站点标题、年度进度条细线、
  * 导航菜单链接。仅用于页面切换覆盖层（NavigationSkeleton），让骨架屏
  * 在导航期间也保有完整的页头结构。
  */
@@ -21,10 +21,9 @@ const navWidths = ["2.5rem", "2.5rem", "2.5rem", "2.5rem", "2.5rem", "2.5rem", "
 ---
 
 <header class="app-layout" aria-hidden="true">
-  {/* 标题 + RSS 图标 */}
-  <div class="flex items-end gap-2 leading-none">
+  {/* 标题 */}
+  <div class="flex items-end leading-none">
     <Skeleton height="1.1rem" width="9rem" rounded="rounded" animation={animation} />
-    <Skeleton width="1rem" height="1rem" rounded="rounded" animation={animation} />
   </div>
 
   {/* 年度进度条细线 */}

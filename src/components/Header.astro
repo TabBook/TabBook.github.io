@@ -1,6 +1,5 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
-import IconRss from "@/assets/icons/IconRss.svg";
 import { stripBase, stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -35,8 +34,6 @@ const isActive = (path: string) => {
   const pathArray = path.split("/").filter(p => p.trim());
   return currentPath === path || currentPathArray[0] === pathArray[0];
 };
-
-const rssHref = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
 ---
 
 <a
@@ -48,21 +45,13 @@ const rssHref = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`;
 </a>
 
 <header class="app-layout">
-  <div class="relative flex items-end gap-2 leading-none">
+  <div class="relative flex items-end leading-none">
     <h1
       class:list={[titleClass || defaultTitleClass]}
       style={{ ...(viewTransitionName ? { viewTransitionName } : {}), fontFamily: 'var(--font-ui)' }}
     >
       {displayTitle}
     </h1>
-    <a
-      href={rssHref}
-      aria-label="RSS Feed"
-      title="RSS Feed"
-      class="text-nav-title hover:text-foreground inline-flex translate-y-[-4px]"
-    >
-      <IconRss class="size-4" />
-    </a>
   </div>
 
   <YearProgress />
